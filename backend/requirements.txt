@@ -1,0 +1,9 @@
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+web3==7.6.0
+eth-account==0.13.4
+eth-utils==5.1.0
+sqlalchemy==2.0.36
+pydantic==2.10.3
+python-dotenv==1.0.1
+# psycopg2-binary==2.9.10   # descomente apenas se usar Postgres (docker-compose)

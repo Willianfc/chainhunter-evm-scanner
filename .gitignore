@@ -1,0 +1,34 @@
+# Secrets — NUNCA commitar
+.env
+.env.*
+*.pem
+*.key
+credentials*
+service-account*.json
+
+# Databases & data
+*.db
+data/
+logs/
+
+# Reports gerados (contém dados de scan)
+reports/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+frontend/dist/
+build/
+dist/
+
+# IDEs
+.idea/
+.vscode/
+
+# exceto o template
+!.env.example

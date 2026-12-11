@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: chainhunter
+      POSTGRES_PASSWORD: chainhunter
+      POSTGRES_DB: chainhunter
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chainhunter"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://chainhunter:chainhunter@postgres:5432/chainhunter
+      REPORTS_DIR: /app/reports
+      # Defina via .env ou `docker compose run -e`:
+      # RPC_APECHAIN, RPC_ETHEREUM, RPC_SEPOLIA, RPC_ARBITRUM
+      # CHAINHUNTER_TEST_MNEMONIC (apenas dev — carteira fixa reprodutível)
+      MIN_TESTER_BALANCE_WEI: "30000000000000000"
+      PROBE_FUNDING_WEI: "5000000000000000"
+    volumes:
+      - reports:/app/reports
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  pgdata:
+  reports:
